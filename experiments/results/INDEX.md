@@ -1,2 +1,4 @@
 | experiment_id | date | phase | challenge_task | condition | goal_completion | constraint_violations | runtime | notes |
 |---|---|---|---|---|---|---|---|---|
+| judge-repeat-icaap-20261208 | 2026-12-08 | 1 (diagnostic) | n/a | n/a (re-judging, no agent run) | n/a | n/a | n/a | o3 judge repeatability: 26 ICAAP preference LLM rubrics x5 on the final snapshot of saved run icaap/run_20260914_020225 (pre-Fix-1 run; artefacts only). 130 calls, 0 failed, $2.19 list price. Per-dimension SD: quality 0.028, compliance 0.025, governance 0.031, speed 0.030, cost 0.066. Original saved scores for that run are invalid (failed judge calls recorded as 0). Raw: judge-repeat-icaap-20261208/raw/ |
+| probe-20261208142229 | 2026-12-08 | 1 | preference_shift | probe | n/a | n/a | n/a | message-reading probe, 306 calls, 0 failed; {'mini': 85309} |
