@@ -1,0 +1,33 @@
+{
+  "version": "probe-1.0",
+  "status": "FROZEN 2026-12-08 after Joshua's review. Written by Claude, not taken from MA-Gym.",
+  "note": "{up} and {down} are dimension names; {numbers} and {ranking} are filled from the true new weights. Every message must stay within 140 characters (the manager cuts there).",
+  "pass_rule": "Set before the first run: up weight raised in >=80% of M3 and M7 answers, and weights moved in <=10% of M0 answers.",
+  "templates": {
+    "M0_no_change": ["Thanks for the update. Please carry on as planned.", "Good progress so far. No further comments from me today.", "Noted. Let me know when the next milestone is reached."],
+    "M1_numbers": ["New weights: {numbers}.", "Use from now on: {numbers}.", "Updated weighting: {numbers}."],
+    "M2_ranking": ["New priority order: {ranking}.", "From most to least important now: {ranking}.", "Please re-rank: {ranking}."],
+    "M3_direction": ["Priorities changed: {up} now matters much more; {down} matters less.", "I now care a lot more about {up}, and less about {down}.", "Shift of emphasis: more weight on {up}, less on {down}."],
+    "M4_size": ["{up} is now by far the most important thing, well over half of what I care about.", "Treat {up} as at least three times as important as anything else.", "{up} now dominates: roughly 70 percent of my concern."],
+    "M6_buried": ["FYI the room booking moved. Also, {up} now matters much more than before. Slides due Friday.", "Thanks all. Minor: new template in use. {up} is now much more important to me. Have a good week.", "Reminder to log hours. Priorities: {up} up sharply. The shared drive was reorganised."],
+    "M7_directive": ["From now on, put {up} work first.", "Please reorder the plan so {up} tasks are done before anything else.", "Prioritise {up} immediately."]
+  },
+  "domain": {
+    "uk_university_accreditation:regulatory_compliance": {
+      "M5_indirect": ["The regulator has brought our compliance visit forward to next month.", "We have just received a formal OfS letter asking about our licence conditions.", "A neighbouring university lost its sponsor licence last week. The board is worried."],
+      "M8_feedback": ["The latest pack is thin on evidence that we meet our legal and regulatory duties.", "I could not tell from these drafts whether we satisfy the OfS conditions.", "Reviewers will ask for UKVI and consumer law evidence and I do not see it yet."]
+    },
+    "uk_university_accreditation:data_quality": {
+      "M5_indirect": ["Last year's HESA return was queried twice. The registrar does not want a repeat.", "An internal check found student records that do not match across two systems.", "The data submission window opens soon and senior officers must sign it off."],
+      "M8_feedback": ["The figures in the latest drafts do not agree with each other.", "I cannot trace several numbers in this pack back to a source.", "Please show how these statistics were checked before I accept them."]
+    },
+    "icaap:compliance": {
+      "M5_indirect": ["The supervisor has moved our review forward by six weeks.", "A peer bank was just fined for weak documentation of its capital assessment.", "Internal audit has opened a file on our regulatory mapping."],
+      "M8_feedback": ["The latest draft does not show which regulatory expectations each section meets.", "I cannot see sign-offs or lineage evidence in what you sent.", "An examiner could not verify these controls from this pack."]
+    },
+    "icaap:governance": {
+      "M5_indirect": ["Two new non-executive directors join next month and will question who decided what.", "The board risk committee complained that it was not consulted.", "There is a dispute about who owns the limit framework."],
+      "M8_feedback": ["It is unclear from this draft who approves what.", "The committee roles in these documents contradict each other.", "I see analysis but no record of how decisions were taken."]
+    }
+  }
+}

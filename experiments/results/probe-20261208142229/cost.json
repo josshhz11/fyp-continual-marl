@@ -1,0 +1,13 @@
+{
+  "by_model": {
+    "gpt-4.1-mini": {
+      "input": 65415,
+      "cached": 0,
+      "output": 19894,
+      "calls": 306
+    }
+  },
+  "by_pool": {
+    "mini": 85309
+  }
+}
