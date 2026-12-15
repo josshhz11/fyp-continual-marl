@@ -13,7 +13,7 @@ from statistics import mean, stdev
 from eval.completion_verifier import verify_workflow_summary
 
 WINDOW = 5
-VALID = ("productive", "pre_assignment")
+VALID = ("productive",)
 # docs/metrics.md has no names for told / told_tracker yet; add them there before logging them.
 METRIC_CONDITION = {"silent": "frozen_lower", "oracle": "oracle_upper"}
 

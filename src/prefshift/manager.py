@@ -50,11 +50,16 @@ def classify(action, workflow) -> str:
         return "noop_composite_parent"
     if task.status.value in ("completed", "running"):
         return f"noop_already_{task.status.value}"
+    # the engine rejects these (AssignTaskAction.execute, fork Fix 3)
+    if task.status.value not in ("pending", "ready"):
+        return f"noop_status_{task.status.value}"
+    if not task.is_ready_to_start({k for k, t in workflow.tasks.items() if t.status.value == "completed"}):
+        return "noop_not_ready"
     if task.assigned_agent_id == action.agent_id:
         return "noop_already_assigned"
     if task.assigned_agent_id:
         return "reassigned_before_start"
-    return "productive" if task.status.value == "ready" else "pre_assignment"
+    return "productive"
 
 
 class RecordingManager(sm.ChainOfThoughtManagerAgent):
