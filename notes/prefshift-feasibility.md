@@ -203,7 +203,7 @@ The direction is read from clear messages, but the size is underestimated unless
 
 **Set-level shift-step scan (`room/scan/SCAN.md`)**, c from 2 to 14, windows 5 and 8, draft IPO tags (ipo-0.1, not frozen):
 - UK compliance (11 tasks): all window decisions are type B for c=4 to 8; room +1.56 at c=8, window 5.
-- IPO legal {12,14}: type C (51% to 79% at window 8) for c=2 to 6; room at window 8 at least +0.8 for c=2 to 6; at window 5, room is 0 for c=2 to 4 and +0.98 / +1.37 at c=5 / 6.
+- IPO legal {12,14}: type C (51% to 72% of window-8 decisions) for c=2 to 6; room at window 8 at least +0.8 for c=2 to 6; at window 5, room is 0 for c=2 to 4 and +0.98 / +1.37 at c=5 / 6.
 - IPO legal {12,14,15}: room is not monotone in c and the waste-variant room is near 0 up to c=5; do not use without checking task 15's dependencies.
 - IPO governance {4,5,6,10,11}: type B only, no type C at any c.
 - The waste-variant room uses a greedy rule, so it is conservative.
