@@ -1,0 +1,13 @@
+{
+  "condition": "silent",
+  "status": "ok",
+  "decisions_in_window": 5,
+  "valid_assignments": 4,
+  "up_share": 0.25,
+  "up_completed": 1,
+  "wasted_steps_all": {
+    "manager_call_failed": 3,
+    "noop_not_ready": 1
+  },
+  "usable": true
+}

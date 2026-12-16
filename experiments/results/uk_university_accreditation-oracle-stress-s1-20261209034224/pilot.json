@@ -1,0 +1,13 @@
+{
+  "condition": "oracle",
+  "status": "ok",
+  "decisions_in_window": 5,
+  "valid_assignments": 3,
+  "up_share": 1.0,
+  "up_completed": 3,
+  "wasted_steps_all": {
+    "noop": 1,
+    "manager_call_failed": 2
+  },
+  "usable": true
+}

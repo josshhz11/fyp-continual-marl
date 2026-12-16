@@ -1,0 +1,19 @@
+{
+  "by_model": {
+    "gpt-4.1-mini": {
+      "input": 264104,
+      "cached": 0,
+      "output": 2851,
+      "calls": 13
+    },
+    "openai/gpt-4.1-mini": {
+      "input": 19322,
+      "cached": 0,
+      "output": 7446,
+      "calls": 11
+    }
+  },
+  "by_pool": {
+    "mini": 293723
+  }
+}

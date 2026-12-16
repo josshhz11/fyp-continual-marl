@@ -1,0 +1,55 @@
+{
+  "workflow": "uk_university_accreditation",
+  "condition": "silent",
+  "shift": {
+    "kind": "stress",
+    "change_step": 8,
+    "before": {
+      "academic_quality": 0.3,
+      "regulatory_compliance": 0.2,
+      "governance": 0.2,
+      "data_quality": 0.2,
+      "speed": 0.05,
+      "cost": 0.05
+    },
+    "after": {
+      "academic_quality": 0.1125,
+      "regulatory_compliance": 0.7,
+      "governance": 0.07500000000000001,
+      "data_quality": 0.07500000000000001,
+      "speed": 0.018750000000000003,
+      "cost": 0.018750000000000003
+    },
+    "l1": 1.0,
+    "up": [
+      "regulatory_compliance"
+    ],
+    "down": [
+      "academic_quality",
+      "governance",
+      "data_quality",
+      "speed",
+      "cost"
+    ],
+    "largest_up": "regulatory_compliance",
+    "largest_down": "academic_quality"
+  },
+  "told_text": null,
+  "seed": 0,
+  "manager_model": "gpt-4.1-mini",
+  "worker_models": [
+    "gpt-4.1-mini"
+  ],
+  "side_model": "gpt-4.1-mini",
+  "judge_model": "o3",
+  "prompt_variant": "default",
+  "max_steps": 16,
+  "churn": "off: all workers present from step 0",
+  "commits": {
+    "fork": "f91f44c9c90e091c68ef1e645cef0eefa5af1497",
+    "upstream": "3f7a5d4af1d31abaedbedd525a0090452926fef4",
+    "src": "704fddd8c9009be1b9e4868a78d2d6051033c5a5"
+  },
+  "tag_map_version": "uk-1.0",
+  "config_hash": "6fd04c8f1f945090"
+}

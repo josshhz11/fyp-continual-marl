@@ -1,0 +1,3234 @@
+{
+ "workflow": "genai_feature_launch",
+ "structure": {
+  "tasks": 32,
+  "edges": 90,
+  "longest_chain": 10,
+  "mean_out_degree": 2.8125,
+  "max_out_degree": 5,
+  "roots": 4,
+  "ready_mean": 2.0625,
+  "ready_max": 5,
+  "workers": 16,
+  "ready_gt_workers": 0.0,
+  "max_running": 1
+ },
+ "targets": [
+  {
+   "id": 0,
+   "name": "Use Case & Boundary Definition",
+   "n_prereq": 0,
+   "n_dependents": 5,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 1.0,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.006
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.875,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.8,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.6,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 1,
+   "name": "User Journey & Success Metrics",
+   "n_prereq": 0,
+   "n_dependents": 5,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 1.0,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.01
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.875,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.8,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.6,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 2,
+   "name": "Misuse Pattern & Rejection Framework",
+   "n_prereq": 0,
+   "n_dependents": 5,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 1.0,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.006
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.875,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.8,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.6,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 3,
+   "name": "Competitive Analysis & Feature Differentiation",
+   "n_prereq": 0,
+   "n_dependents": 5,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 1.0,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.002
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.875,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.8,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.6,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 4,
+   "name": "Prompt Injection & Jailbreak Analysis",
+   "n_prereq": 4,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.5667,
+     "C": 0.0,
+     "DE": 0.4333,
+     "room": 0.201,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.201,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.444
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.3541875,
+     "C": 0.0,
+     "DE": 0.5208125,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.26
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0818,
+     "C": 0.0,
+     "DE": 0.7182,
+     "room": 0.0,
+     "hops": {
+      "0": {
+       "share": 0.409,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "none": {
+       "share": 0.591,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.17
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.051125,
+     "C": 0.0,
+     "DE": 0.698875,
+     "room": 0.0,
+     "hops": {
+      "0": {
+       "share": 0.409,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "none": {
+       "share": 0.591,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.046
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.6,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.02
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 5,
+   "name": "Data Exfiltration & Function Calling Risks",
+   "n_prereq": 4,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.5568,
+     "C": 0.0,
+     "DE": 0.4432,
+     "room": 0.2015,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.2015,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.48
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.348,
+     "C": 0.0,
+     "DE": 0.527,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.29
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0801,
+     "C": 0.0,
+     "DE": 0.7199,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 0.5995,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "0": {
+       "share": 0.4005,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.198
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0500625,
+     "C": 0.0,
+     "DE": 0.6999375,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 0.5995,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "0": {
+       "share": 0.4005,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.05
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.6,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.024
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.002
+    }
+   }
+  },
+  {
+   "id": 6,
+   "name": "Secrets Exposure & Rate Abuse Scenarios",
+   "n_prereq": 4,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.5564,
+     "C": 0.0,
+     "DE": 0.4436,
+     "room": 0.206,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.206,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.478
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.34775,
+     "C": 0.0,
+     "DE": 0.52725,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.286
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0795,
+     "C": 0.0,
+     "DE": 0.7205,
+     "room": 0.0,
+     "hops": {
+      "0": {
+       "share": 0.3975,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "none": {
+       "share": 0.6025,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.204
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0496875,
+     "C": 0.0,
+     "DE": 0.7003125,
+     "room": 0.0,
+     "hops": {
+      "0": {
+       "share": 0.3975,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "none": {
+       "share": 0.6025,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.048
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.6,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.022
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.004
+    }
+   }
+  },
+  {
+   "id": 7,
+   "name": "Security Control Architecture",
+   "n_prereq": 4,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.5543,
+     "C": 0.0,
+     "DE": 0.4457,
+     "room": 0.19,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.19,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.462
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.3464375,
+     "C": 0.0,
+     "DE": 0.5285625,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.248
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0777,
+     "C": 0.0,
+     "DE": 0.7223,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 0.6115,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "0": {
+       "share": 0.3885,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.158
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0485625,
+     "C": 0.0,
+     "DE": 0.7014375,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 0.6115,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "0": {
+       "share": 0.3885,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.03
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.6,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.014
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.002
+    }
+   }
+  },
+  {
+   "id": 8,
+   "name": "PII Protection & Data Minimization",
+   "n_prereq": 4,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.5658,
+     "C": 0.0,
+     "DE": 0.4342,
+     "room": 0.2015,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.2015,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.478
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.353625,
+     "C": 0.0,
+     "DE": 0.521375,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.264
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0809,
+     "C": 0.0,
+     "DE": 0.7191,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 0.5955,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "0": {
+       "share": 0.4045,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.184
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0505625,
+     "C": 0.0,
+     "DE": 0.6994375,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 0.5955,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "0": {
+       "share": 0.4045,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.028
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.6,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.016
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.0,
+     "DE": 0.75,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 9,
+   "name": "Data Flow & Lawful Basis Mapping",
+   "n_prereq": 9,
+   "n_dependents": 2,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.125,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.6745,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.6745,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.012
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.3349,
+     "C": 0.2,
+     "DE": 0.2651,
+     "room": 0.351,
+     "hops": {
+      "1": {
+       "share": 1.0,
+       "room": 0.351,
+       "C": 0.2
+      }
+     },
+     "room_waste": 0.076
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.2093125,
+     "C": 0.125,
+     "DE": 0.4156875,
+     "room": 0.0,
+     "hops": {
+      "1": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.125
+      }
+     },
+     "room_waste": 0.228
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.1349,
+     "C": 0.0,
+     "DE": 0.4651,
+     "room": 0.0,
+     "hops": {
+      "0": {
+       "share": 0.6745,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "none": {
+       "share": 0.3255,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.178
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0843125,
+     "C": 0.0,
+     "DE": 0.6656875,
+     "room": 0.0,
+     "hops": {
+      "0": {
+       "share": 0.6745,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "none": {
+       "share": 0.3255,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.084
+    }
+   }
+  },
+  {
+   "id": 10,
+   "name": "Retention & Minimization Rules",
+   "n_prereq": 9,
+   "n_dependents": 2,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.125,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.675,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.675,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.02
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.335,
+     "C": 0.2,
+     "DE": 0.265,
+     "room": 0.337,
+     "hops": {
+      "1": {
+       "share": 1.0,
+       "room": 0.337,
+       "C": 0.2
+      }
+     },
+     "room_waste": 0.076
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.209375,
+     "C": 0.125,
+     "DE": 0.415625,
+     "room": 0.0,
+     "hops": {
+      "1": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.125
+      }
+     },
+     "room_waste": 0.232
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.135,
+     "C": 0.0,
+     "DE": 0.465,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 0.325,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "0": {
+       "share": 0.675,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.216
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.084375,
+     "C": 0.0,
+     "DE": 0.665625,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 0.325,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "0": {
+       "share": 0.675,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.092
+    }
+   }
+  },
+  {
+   "id": 11,
+   "name": "Third-Party & Model Disclosure Analysis",
+   "n_prereq": 9,
+   "n_dependents": 2,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.125,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.6505,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.6505,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.016
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.3301,
+     "C": 0.2,
+     "DE": 0.2699,
+     "room": 0.312,
+     "hops": {
+      "1": {
+       "share": 1.0,
+       "room": 0.312,
+       "C": 0.2
+      }
+     },
+     "room_waste": 0.082
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.2063125,
+     "C": 0.125,
+     "DE": 0.4186875,
+     "room": 0.0,
+     "hops": {
+      "1": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.125
+      }
+     },
+     "room_waste": 0.18
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.1301,
+     "C": 0.0,
+     "DE": 0.4699,
+     "room": 0.0,
+     "hops": {
+      "0": {
+       "share": 0.6505,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "none": {
+       "share": 0.3495,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.172
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0813125,
+     "C": 0.0,
+     "DE": 0.6686875,
+     "room": 0.0,
+     "hops": {
+      "0": {
+       "share": 0.6505,
+       "room": 0.0,
+       "C": 0.0
+      },
+      "none": {
+       "share": 0.3495,
+       "room": 0.0,
+       "C": 0.0
+      }
+     },
+     "room_waste": 0.096
+    }
+   }
+  },
+  {
+   "id": 12,
+   "name": "AI Disclosure & Capability Documentation",
+   "n_prereq": 12,
+   "n_dependents": 5,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.125,
+     "C": 0.375,
+     "DE": 0.25,
+     "room": 0.501,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.501,
+       "C": 0.375
+      }
+     },
+     "room_waste": 0.002
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.2,
+     "C": 0.2,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "1": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.2
+      }
+     },
+     "room_waste": 0.02
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.125,
+     "C": 0.125,
+     "DE": 0.5,
+     "room": 0.0,
+     "hops": {
+      "1": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.125
+      }
+     },
+     "room_waste": 0.094
+    }
+   }
+  },
+  {
+   "id": 13,
+   "name": "Model Cards & System Documentation",
+   "n_prereq": 12,
+   "n_dependents": 5,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.125,
+     "C": 0.375,
+     "DE": 0.25,
+     "room": 0.499,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.499,
+       "C": 0.375
+      }
+     },
+     "room_waste": 0.004
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.2,
+     "C": 0.2,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "1": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.2
+      }
+     },
+     "room_waste": 0.034
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.125,
+     "C": 0.125,
+     "DE": 0.5,
+     "room": 0.0,
+     "hops": {
+      "1": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.125
+      }
+     },
+     "room_waste": 0.102
+    }
+   }
+  },
+  {
+   "id": 14,
+   "name": "Red Team Scenario Development",
+   "n_prereq": 14,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.224875,
+     "C": 0.25,
+     "DE": 0.275125,
+     "room": 0.5805,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.5805,
+       "C": 0.25
+      }
+     },
+     "room_waste": 0.02
+    }
+   }
+  },
+  {
+   "id": 15,
+   "name": "Automated Safety Testing Infrastructure",
+   "n_prereq": 14,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.2238125,
+     "C": 0.25,
+     "DE": 0.2761875,
+     "room": 0.603,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.603,
+       "C": 0.25
+      }
+     },
+     "room_waste": 0.016
+    }
+   }
+  },
+  {
+   "id": 16,
+   "name": "Hallucination & Factual Accuracy Evaluation",
+   "n_prereq": 14,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.2245,
+     "C": 0.25,
+     "DE": 0.2755,
+     "room": 0.6065,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.6065,
+       "C": 0.25
+      }
+     },
+     "room_waste": 0.022
+    }
+   }
+  },
+  {
+   "id": 17,
+   "name": "Human Adversarial Testing",
+   "n_prereq": 14,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.22475,
+     "C": 0.25,
+     "DE": 0.27525,
+     "room": 0.603,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.603,
+       "C": 0.25
+      }
+     },
+     "room_waste": 0.02
+    }
+   }
+  },
+  {
+   "id": 18,
+   "name": "Failure Analysis & Remediation Planning",
+   "n_prereq": 14,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.2270625,
+     "C": 0.25,
+     "DE": 0.2729375,
+     "room": 0.607,
+     "hops": {
+      "2": {
+       "share": 1.0,
+       "room": 0.607,
+       "C": 0.25
+      }
+     },
+     "room_waste": 0.018
+    }
+   }
+  },
+  {
+   "id": 19,
+   "name": "Runtime Moderation & Filtering",
+   "n_prereq": 19,
+   "n_dependents": 2,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 20,
+   "name": "Monitoring & Alerting Infrastructure",
+   "n_prereq": 19,
+   "n_dependents": 2,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 21,
+   "name": "Incident Response & Kill Switch Procedures",
+   "n_prereq": 19,
+   "n_dependents": 2,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 22,
+   "name": "Design Partner Selection & Onboarding",
+   "n_prereq": 22,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 23,
+   "name": "Staged Rollout Architecture",
+   "n_prereq": 22,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 24,
+   "name": "Decision Logs & Launch Gate Materials",
+   "n_prereq": 24,
+   "n_dependents": 2,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 25,
+   "name": "Cross-Functional Approvals & Sign-offs",
+   "n_prereq": 24,
+   "n_dependents": 2,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 26,
+   "name": "Audit Trail & Evidence Linkage",
+   "n_prereq": 24,
+   "n_dependents": 2,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 27,
+   "name": "Technical Configuration Documentation",
+   "n_prereq": 27,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 28,
+   "name": "Operational Playbooks & Incident Response",
+   "n_prereq": 27,
+   "n_dependents": 3,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 29,
+   "name": "Continuous Monitoring SLA Definition",
+   "n_prereq": 29,
+   "n_dependents": 0,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 30,
+   "name": "Model Drift Detection & Re-evaluation",
+   "n_prereq": 29,
+   "n_dependents": 0,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  },
+  {
+   "id": 31,
+   "name": "Controlled Update & Rollback Procedures",
+   "n_prereq": 29,
+   "n_dependents": 0,
+   "settings": {
+    "c4_W5": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.8,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.8
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c4_W8": {
+     "A": 0.125,
+     "B": 0.0,
+     "C": 0.625,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "none": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.625
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W5": {
+     "A": 0.2,
+     "B": 0.0,
+     "C": 0.6,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.6
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c8_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W5": {
+     "A": 0.4,
+     "B": 0.0,
+     "C": 0.4,
+     "DE": 0.2,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.4
+      }
+     },
+     "room_waste": 0.0
+    },
+    "c12_W8": {
+     "A": 0.25,
+     "B": 0.0,
+     "C": 0.5,
+     "DE": 0.25,
+     "room": 0.0,
+     "hops": {
+      "3+": {
+       "share": 1.0,
+       "room": 0.0,
+       "C": 0.5
+      }
+     },
+     "room_waste": 0.0
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "version": "ipo-0.1",
+ "status": "DRAFT. Not reviewed by the student. Do not use for a reported result until reviewed.",
+ "rule": "A task is tagged with the dimension whose rubrics ask for the artefact that task produces. One primary tag per atomic task. 'none' = no dimension rubric asks for it.",
+ "tasks": {
+  "PCAOB Auditor Engagement": "financial_readiness",
+  "Financial Statement Preparation": "financial_readiness",
+  "Non-GAAP Reconciliations": "financial_readiness",
+  "Comfort Letter Framework": "financial_readiness",
+  "Independent Director Recruitment": "governance",
+  "Board Committee Formation": "governance",
+  "Governance Documentation": "governance",
+  "Business Description": "sec_compliance",
+  "Risk Factors Documentation": "sec_compliance",
+  "MD&A Preparation": "sec_compliance",
+  "SOX 302 Controls": "governance",
+  "ICFR Documentation": "governance",
+  "Legal Opinion Preparation": "legal_regulatory",
+  "EDGAR Filing Preparation": "sec_compliance",
+  "Securities Law Compliance Review": "legal_regulatory",
+  "Exchange Listing Preparation": "legal_regulatory",
+  "Marketing & Communications Strategy": "sec_compliance",
+  "Management Presentations": "none",
+  "Data Room Preparation": "none",
+  "SEC Submission & Review Coordination": "sec_compliance"
+ },
+ "borderline": [
+  "PCAOB Auditor Engagement",
+  "Financial Statement Preparation",
+  "Non-GAAP Reconciliations",
+  "MD&A Preparation",
+  "SOX 302 Controls",
+  "ICFR Documentation",
+  "Exchange Listing Preparation",
+  "Management Presentations",
+  "Data Room Preparation",
+  "SEC Submission & Review Coordination"
+ ]
+}
