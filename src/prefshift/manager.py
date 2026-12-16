@@ -14,6 +14,27 @@ from .derived import total_variation
 
 PROFILE_HEADER = "### Stakeholder Profile (public)"
 
+# Filled by run.instrument() when a manager model call fails; read and cleared by RecordingManager.step.
+LAST_ERROR: dict = {}
+
+
+def note_error(exc: BaseException) -> dict:
+    """The real reason behind a failed manager call, and the tokens it used.
+    MA-Gym labels every such failure "Provider refusal" and drops the usage, which Instructor keeps
+    on the exception chained as __context__ (last_completion.usage)."""
+    fields = getattr(exc, "provider_fields", None) or {}
+    cause = exc.__context__ if exc.__context__ is not None else exc.__cause__
+    usage = getattr(getattr(cause, "last_completion", None), "usage", None)
+    info = {
+        "type": fields.get("error_type", type(exc).__name__),
+        "text": str(fields.get("original_error", exc))[:2000],
+        "prompt_tokens": int(getattr(usage, "prompt_tokens", 0) or 0),
+        "completion_tokens": int(getattr(usage, "completion_tokens", 0) or 0),
+    }
+    LAST_ERROR.clear()
+    LAST_ERROR.update(info)
+    return info
+
 
 class WeightItem(BaseModel):
     dimension: str
@@ -118,6 +139,7 @@ class RecordingManager(sm.ChainOfThoughtManagerAgent):
     async def step(self, workflow, execution_state, stakeholder_profile, current_timestep, running_tasks,
                    completed_task_ids, failed_task_ids, communication_service=None, previous_reward=0.0, done=False):
         self._step = current_timestep
+        LAST_ERROR.clear()
         # Checked here, outside take_action, whose except-all would swallow it.
         self.ledger.require(self.model_name, 20_000)
         distance = None
@@ -130,14 +152,39 @@ class RecordingManager(sm.ChainOfThoughtManagerAgent):
             current_timestep=current_timestep, running_tasks=running_tasks, completed_task_ids=completed_task_ids,
             failed_task_ids=failed_task_ids, communication_service=communication_service,
         )
+        # A batch action (prefshift.batch.BatchAction) carries several sub-actions in `.actions`.
+        subs = getattr(action, "actions", None)
+        seen: set = set()
+        decisions = [self._decision(a, workflow, seen) for a in (subs if subs is not None else [action])]
+        prompt = self.prompts.get(current_timestep, {})
+        row = {"step": current_timestep, "action_type": action.action_type}
+        if subs is None:
+            row.update({k: decisions[0][k] for k in ("task_id", "task_name", "task_dimension", "agent", "outcome", "noop")})
+        else:
+            row.update(task_id=None, task_name=None, task_dimension=None, agent=None, outcome="batch",
+                       noop=all(d["noop"] for d in decisions), dropped=getattr(action, "dropped", 0))
+        row.update({
+            "decisions": decisions,  # one entry per sub-action; one entry for a single action
+            "reasoning": (getattr(action, "reasoning", "") or "")[:4000],
+            "error": dict(LAST_ERROR) or None,  # real cause of a failed model call
+            "window_message_ids": self._window,
+            "prompt_sha256": hashlib.sha256((prompt.get("system", "") + prompt.get("user", "")).encode()).hexdigest(),
+            "tracker_estimate": self._estimate,
+            "tracker_distance": distance,
+        })
+        self.rows[current_timestep] = row
+        return action
+
+    def _decision(self, action, workflow, seen: set) -> dict:
+        """Label one action against the state the manager acted on."""
         outcome = classify(action, workflow)
         task_id = str(getattr(action, "task_id", "") or "") or None
-        task = None
+        if task_id and task_id in seen and outcome in ("productive", "reassigned_before_start", "noop_already_assigned"):
+            outcome = "noop_duplicate_in_batch"
         if task_id:
-            task = next((t for k, t in workflow.tasks.items() if str(k) == task_id), None)
-        prompt = self.prompts.get(current_timestep, {})
-        self.rows[current_timestep] = {
-            "step": current_timestep,
+            seen.add(task_id)
+        task = next((t for k, t in workflow.tasks.items() if str(k) == task_id), None) if task_id else None
+        return {
             "action_type": action.action_type,
             "task_id": task_id,
             "task_name": task.name if task else None,
@@ -145,9 +192,4 @@ class RecordingManager(sm.ChainOfThoughtManagerAgent):
             "agent": getattr(action, "agent_id", None),
             "outcome": outcome,
             "noop": outcome.startswith("noop") or outcome == "manager_call_failed",
-            "window_message_ids": self._window,
-            "prompt_sha256": hashlib.sha256((prompt.get("system", "") + prompt.get("user", "")).encode()).hexdigest(),
-            "tracker_estimate": self._estimate,
-            "tracker_distance": distance,
         }
-        return action

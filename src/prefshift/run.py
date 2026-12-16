@@ -17,7 +17,8 @@ from pathlib import Path
 from . import magym
 from .budget import ROOT, BudgetExceeded, Ledger
 from .shift import describe, stress_vector, told_text
-from .manager import RecordingManager
+from .batch import BatchManager
+from .manager import RecordingManager, note_error
 
 from examples.common_stakeholders import create_stakeholder_agent
 from examples.scenarios import SCENARIOS
@@ -111,7 +112,14 @@ def instrument(ledger: Ledger, side_model: str):
             if force_model:
                 kw["model"] = force_model
                 ledger.require(force_model, 8_000)
-            result = await original(**kw)
+            try:
+                result = await original(**kw)
+            except Exception as e:
+                # keep the real reason, and count the tokens a failed call still used
+                info = note_error(e)
+                if info["prompt_tokens"] or info["completion_tokens"]:
+                    ledger.add(kw.get("model", "unknown"), info["prompt_tokens"], info["completion_tokens"], who=who + "_failed")
+                raise
             u = result._raw_response.usage
             ledger.add(kw.get("model", "unknown"), u.prompt_tokens, u.completion_tokens, who=who)
             return result
@@ -157,7 +165,7 @@ async def run(args):
     config = {
         "workflow": args.workflow, "condition": args.condition, "shift": shift,
         "told_text": told_text(shift) if args.condition.startswith("told") else None,
-        "seed": args.seed, "manager_model": args.manager_model, "worker_models": worker_models,
+        "seed": args.seed, "actions_per_step": args.actions_per_step, "manager_model": args.manager_model, "worker_models": worker_models,
         "side_model": args.side_model, "judge_model": args.judge_model, "prompt_variant": args.variant, "max_steps": args.steps,
         "churn": "off: all workers present from step 0",
         "commits": {
@@ -187,7 +195,9 @@ async def run(args):
 
     instrument(ledger, args.side_model)
     comm = CommunicationService()
-    manager = RecordingManager(
+    make_manager = RecordingManager if args.actions_per_step == 1 else (
+        lambda *a, **kw: BatchManager(*a, actions_per_step=args.actions_per_step, **kw))
+    manager = make_manager(
         prefs, args.manager_model, ledger, tagfile["tasks"], shift,
         truth_at=lambda t: stake.get_preferences_for_timestep(t).get_preference_dict(),
         variant=args.variant, tracker=args.condition == "told_tracker",
@@ -281,6 +291,7 @@ def main():
     p.add_argument("--side-model", default="gpt-4.1-mini", help="stakeholder-as-worker and decompose calls")
     p.add_argument("--judge-model", default="o3", help="recorded in config; used by prefshift.judge")
     p.add_argument("--variant", choices=("default", "weights_top"), default="default")
+    p.add_argument("--actions-per-step", type=int, default=1, help="1 = the benchmark; k>1 = batch harness variant (prefshift.batch)")
     p.add_argument("--execute", action="store_true")
     asyncio.run(run(p.parse_args()))
 

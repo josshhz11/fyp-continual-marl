@@ -26,15 +26,24 @@ def change_depth(step: int, horizon: int) -> str:
     return "n/a"
 
 
+def decisions_of(step: dict) -> list[dict]:
+    """The decisions in one step: sub-actions of a batch, else the step itself (older run records)."""
+    if step.get("decisions"):
+        return step["decisions"]
+    return [step] if "outcome" in step else []
+
+
 def outcomes(config: dict, steps: list[dict]) -> dict:
     c, up = config["shift"]["change_step"], set(config["shift"]["up"])
-    decisions = [s for s in steps if c <= s["step"] < c + WINDOW and "outcome" in s]
-    valid = [s for s in decisions if s["outcome"] in VALID]
+    in_window = [s for s in steps if c <= s["step"] < c + WINDOW]
+    decisions = [d for s in in_window for d in decisions_of(s)]
+    valid = [d for d in decisions if d["outcome"] in VALID]
     done = [t for s in steps if c < s["step"] <= c + WINDOW for t in s.get("completed", [])]
     wasted = {}
     for s in steps:
-        if s.get("noop"):
-            wasted[s["outcome"]] = wasted.get(s["outcome"], 0) + 1
+        for d in decisions_of(s):
+            if d.get("noop"):
+                wasted[d["outcome"]] = wasted.get(d["outcome"], 0) + 1
     return {
         "decisions_in_window": len(decisions),
         "valid_assignments": len(valid),
