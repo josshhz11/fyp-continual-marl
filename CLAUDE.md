@@ -16,6 +16,10 @@ The MA-Gym paper identifies four foundational challenges in workflow orchestrati
 - Phase 4 (Zero-Shot Generalization, stretch): NOT STARTED
 [Update this line whenever a phase begins/completes — don't let it go stale]
 
+## Read First
+- notes/chat-context.md — living snapshot of current status, findings, experiments
+  and pending decisions from past sessions. Refresh it with /chat-context.
+
 ## Before You Build Anything
 - Challenge task definitions: see docs/challenge-tasks.md — every
   scenario in src/scenarios/ must implement one of these four tasks,

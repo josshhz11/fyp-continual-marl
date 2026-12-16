@@ -1,0 +1,22 @@
+{
+  "goal_completion_rate": 0.4444444444444444,
+  "constraint_violations": null,
+  "runtime_timesteps": 16,
+  "condition": "oracle_upper",
+  "challenge_task": "preference_shift",
+  "seed": 1,
+  "change_depth": "mid",
+  "verified_completion_rate": 0.4074074074074074,
+  "completion_flags": {
+    "no_assigned_agent": 0,
+    "never_started": 0,
+    "no_output_resources": 0,
+    "empty_output": 0,
+    "self_reported_non_execution": 0,
+    "placeholder_content": 1,
+    "blank_fields": 0
+  },
+  "completion_review_flags": {
+    "template_resource": 2
+  }
+}
